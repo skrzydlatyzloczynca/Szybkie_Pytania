@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oczekiwanie</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ]
+        });"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .sukces { color: #28a745; font-size: 48px; }
+        .blad { color: #dc3545; font-size: 48px; }
+    </style>
+    {% if not sesja.zakonczona %}
+        <meta http-equiv="refresh" content="5">
+    {% endif %}
+</head>
+<body>
+    <div class="container">
+
+ <div class="container">
+        <!-- DEBUG - usuń to potem --
+        <div style="background: yellow; padding: 10px; margin: 10px 0;">
+            <p>DEBUG INFO:</p>
+            <p>Zadanie ID: {{ zadanie.id }}</p>
+            <p>Wariant: {{ zadanie.numer_wariantu }}</p>
+            <p>Wybrana: {{ wybrana }}</p>
+            <p>Poprawna: {{ poprawna }}</p>
+        </div>
+        !-- Koniec DEBUG -->
+
+
+        {% if sesja.zakonczona %}
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: left;">
+                <h3 style="margin-top: 0;">Pytanie:</h3>
+                <p style="font-size: 16px;">{{ zadanie.tresc_latex|safe }}</p>
+            </div>
+            
+            {% if czy_dobrze %}
+                <div class="sukces">✓</div>
+                <h2 style="color: #28a745;">Poprawnie!</h2>
+                <div style="background: #d4edda; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: left;">
+                    <p style="margin: 0;"><strong>Twoja odpowiedź:</strong> 
+                        {% if wybrana == 'A' %}{{ zadanie.odpowiedz_a|safe }}
+                        {% elif wybrana == 'B' %}{{ zadanie.odpowiedz_b|safe }}
+                        {% elif wybrana == 'C' %}{{ zadanie.odpowiedz_c|safe }}
+                        {% elif wybrana == 'D' %}{{ zadanie.odpowiedz_d|safe }}
+                        {% endif %}
+                    </p>
+                </div>
+            {% else %}
+                <div class="blad">✗</div>
+                <h2 style="color: #dc3545;">Niestety, błędna odpowiedź</h2>
+                
+                <div style="background: #f8d7da; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: left;">
+                    <p style="margin: 0 0 10px 0;"><strong>Odpowiedziałaś/eś:</strong> 
+                        {% if wybrana == 'A' %}{{ zadanie.odpowiedz_a|safe }}
+                        {% elif wybrana == 'B' %}{{ zadanie.odpowiedz_b|safe }}
+                        {% elif wybrana == 'C' %}{{ zadanie.odpowiedz_c|safe }}
+                        {% elif wybrana == 'D' %}{{ zadanie.odpowiedz_d|safe }}
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div style="background: #d4edda; padding: 15px; border-radius: 8px; margin-top: 10px; text-align: left;">
+                    <p style="margin: 0;"><strong>Poprawna odpowiedź:</strong> 
+                        {% if poprawna == 'A' %}{{ zadanie.odpowiedz_a|safe }}
+                        {% elif poprawna == 'B' %}{{ zadanie.odpowiedz_b|safe }}
+                        {% elif poprawna == 'C' %}{{ zadanie.odpowiedz_c|safe }}
+                        {% elif poprawna == 'D' %}{{ zadanie.odpowiedz_d|safe }}
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+            
+            <p style="margin-top: 30px;">Dziękujemy za udział w quizie!</p>
+        {% else %}
+            <h2>Dziękujemy za odpowiedź!</h2>
+            <p>Oczekuj na zakończenie quizu przez prowadzącego...</p>
+            <p><em>Strona odświeża się automatycznie co 5 sekund.</em></p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Logowanie{% endblock %}
+
+{% block content %}
+<h1>Logowanie nauczyciela</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% if form.errors %}
+        <p style="color: red;">Nieprawidłowa nazwa użytkownika lub hasło.</p>
+    {% endif %}
+    
+    <p>
+        <label>Nazwa użytkownika:</label><br>
+        <input type="text" name="username" required autofocus style="width: 100%; padding: 8px; margin-top: 5px;">
+    </p>
+    
+    <p>
+        <label>Hasło:</label><br>
+        <input type="password" name="password" required style="width: 100%; padding: 8px; margin-top: 5px;">
+    </p>
+    
+    <button type="submit">Zaloguj się</button>
+</form>
+{% endblock %}

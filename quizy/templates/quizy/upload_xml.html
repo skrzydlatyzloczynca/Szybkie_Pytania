@@ -1,0 +1,53 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Wgraj quiz z XML{% endblock %}
+
+{% block content %}
+<h1>Wgraj quiz z pliku XML</h1>
+
+{% if error %}
+    <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin: 20px 0;">
+        <strong>Błąd:</strong> {{ error }}
+        {% if details %}
+            <ul style="margin-top: 10px;">
+            {% for detail in details %}
+                <li>{{ detail }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <p>
+        <label>Wybierz plik XML:</label><br>
+        <input type="file" name="xml_file" accept=".xml" required style="margin-top: 10px;">
+    </p>
+    
+    <button type="submit">Wgraj quiz</button>
+    <a href="{% url 'lista_quizow' %}" style="margin-left: 10px;">Anuluj</a>
+</form>
+
+<div style="background: #e7f3ff; padding: 15px; border-radius: 4px; margin-top: 30px;">
+    <h3>Format pliku XML:</h3>
+    <pre style="background: white; padding: 10px; overflow-x: auto; font-size: 12px;">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;quiz&gt;
+    &lt;nazwa&gt;Nazwa prywatna&lt;/nazwa&gt;
+    &lt;tytul&gt;Tytuł dla studentów&lt;/tytul&gt;
+    &lt;limit_czasu&gt;60&lt;/limit_czasu&gt;
+    
+    &lt;zadanie wariant="1"&gt;
+        &lt;tresc&gt;Pytanie z wzorem $f(x) = x^2$&lt;/tresc&gt;
+        &lt;odpowiedzi poprawna="B"&gt;
+            &lt;a&gt;Odpowiedź A&lt;/a&gt;
+            &lt;b&gt;Odpowiedź B&lt;/b&gt;
+            &lt;c&gt;Odpowiedź C&lt;/c&gt;
+            &lt;d&gt;Odpowiedź D&lt;/d&gt;
+        &lt;/odpowiedzi&gt;
+    &lt;/zadanie&gt;
+&lt;/quiz&gt;</pre>
+</div>
+{% endblock %}

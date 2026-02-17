@@ -1,0 +1,69 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Panel sesji{% endblock %}
+
+{% block content %}
+<h1>Sesja: {{ sesja.quiz.nazwa }}</h1>
+
+<div style="background: #e3f2fd; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    <h2>QR Code dla studentów:</h2>
+    <img src="{{ qr_code }}" alt="QR Code" style="max-width: 300px; display: block; margin: 20px auto;">
+    <p style="text-align: center;">
+        <small>lub link: <a href="{{ url }}" target="_blank">{{ url }}</a></small>
+    </p>
+</div>
+
+<div style="background: #f8f9fa; padding: 15px; border-radius: 4px; margin: 20px 0;">
+    <p><strong>Kod sesji:</strong> {{ sesja.kod_sesji }}</p>
+    <p><strong>Rozpoczęta:</strong> {{ sesja.data_rozpoczecia|date:"d.m.Y H:i:s" }}</p>
+    <p><strong>Limit czasu:</strong> {{ sesja.limit_czasu_sekund }} sekund</p>
+    <p><strong>Liczba odpowiedzi:</strong> {{ liczba_odpowiedzi }}</p>
+    
+    {% if liczba_odpowiedzi > 0 %}
+        <p><strong>Poprawne odpowiedzi:</strong> 
+            <span style="color: #28a745; font-size: 18px;">{{ liczba_poprawnych }}</span> / {{ liczba_odpowiedzi }}
+            <span style="background: #28a745; color: white; padding: 3px 8px; border-radius: 3px; margin-left: 10px; font-weight: bold;">
+                {{ procent_poprawnych }}%
+            </span>
+        </p>
+    {% endif %}
+    
+    <p><strong>Status:</strong> 
+        {% if sesja.zakonczona %}
+            <span style="color: green;">ZAKOŃCZONA</span>
+        {% else %}
+            <span style="color: orange;">AKTYWNA</span>
+        {% endif %}
+    </p>
+</div>
+
+{% if not sesja.zakonczona %}
+    <form method="post" style="margin: 20px 0;">
+        {% csrf_token %}
+        <button type="submit" name="zakoncz" style="background: #dc3545;">Zakończ quiz</button>
+    </form>
+    <button onclick="location.reload()" style="background: #28a745;">Odśwież statystyki</button>
+{% else %}
+    <p style="color: green; font-weight: bold;">Quiz został zakończony. Studenci widzą swoje wyniki.</p>
+{% endif %}
+
+
+<div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
+    <h3>Eksport wyników</h3>
+    {% if liczba_odpowiedzi > 0 %}
+        <a href="{% url 'eksport_csv' sesja.id %}" class="btn" style="background: #17a2b8;">
+            ⬇ Pobierz CSV ({{ liczba_odpowiedzi }} odpowiedzi)
+        </a>
+        <p style="margin-top: 10px; font-size: 14px; color: #666;">
+            <em>Plik zawiera: treść pytania, poprawną odpowiedź, udzieloną odpowiedź, czas i wynik</em>
+        </p>
+    {% else %}
+        <p style="color: #999;">Brak odpowiedzi do eksportu</p>
+    {% endif %}
+</div>
+
+<p style="margin-top: 30px;">
+    <a href="{% url 'lista_quizow' %}">← Powrót do listy quizów</a>
+</p>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Uruchom quiz{% endblock %}
+
+{% block content %}
+<h1>Uruchom quiz: {{ quiz.nazwa }}</h1>
+
+<p>Liczba wariantów zadań: <strong>{{ quiz.zadania.count }}</strong></p>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label>Limit czasu na odpowiedź (sekundy):</label><br>
+        <input type="number" name="limit_czasu" value="{{ domyslny_limit }}" min="10" max="600" style="padding: 8px;">
+    </p>
+    
+    <button type="submit">Uruchom sesję</button>
+    <a href="{% url 'lista_quizow' %}" style="margin-left: 10px;">Anuluj</a>
+</form>
+{% endblock %}

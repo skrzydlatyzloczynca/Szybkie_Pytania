@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ]
+        });"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #timer {
+            background: #ff9800;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .pytanie {
+            font-size: 18px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .odpowiedz {
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            display: block;
+        }
+        .odpowiedz:hover { background: #e9ecef; }
+        .odpowiedz label {
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+        .odpowiedz input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.3);
+            vertical-align: middle;
+        }
+
+
+
+        button {
+            background: #28a745;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="timer">Pozostały czas: <span id="czas-wyswietlany">{{ limit_czasu }}</span>s</div>
+        
+        <form method="POST" id="formularz">
+            {% csrf_token %}
+            <input type="hidden" name="zadanie_id" value="{{ zadanie.id }}">
+                
+            <div class="pytanie">
+                {{ zadanie.tresc_latex|safe }}
+            </div>
+            <div class="odpowiedz">
+                <label>
+                    <input type="radio" name="odpowiedz" value="A" required>
+                    <strong>A:</strong> {{ zadanie.odpowiedz_a|safe }}
+                </label>
+            </div>
+            
+            <div class="odpowiedz">
+                <label>
+                    <input type="radio" name="odpowiedz" value="B" required>
+                    <strong>B:</strong> {{ zadanie.odpowiedz_b|safe }}
+                </label>
+            </div>
+            
+            <div class="odpowiedz">
+                <label>
+                    <input type="radio" name="odpowiedz" value="C" required>
+                    <strong>C:</strong> {{ zadanie.odpowiedz_c|safe }}
+                </label>
+            </div>
+            
+            <div class="odpowiedz">
+                <label>
+                    <input type="radio" name="odpowiedz" value="D" required>
+                    <strong>D:</strong> {{ zadanie.odpowiedz_d|safe }}
+                </label>
+            </div>
+ 
+            <input type="hidden" name="czas_sekund" id="czas-sekund" value="0">
+            <button type="submit">Wyślij odpowiedź</button>
+        </form>
+    </div>
+
+    <script>
+        let czasStart = {{ limit_czasu }};
+        let czasUplyniony = 0;
+        
+        const interval = setInterval(() => {
+            czasUplyniony++;
+            let pozostalo = czasStart - czasUplyniony;
+            document.getElementById('czas-wyswietlany').textContent = pozostalo;
+            document.getElementById('czas-sekund').value = czasUplyniony;
+            
+            if (pozostalo <= 0) {
+                clearInterval(interval);
+                alert('Czas minął!');
+                document.getElementById('formularz').submit();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
