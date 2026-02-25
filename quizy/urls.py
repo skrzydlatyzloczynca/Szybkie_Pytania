@@ -4,6 +4,7 @@ from . import views
 urlpatterns = [
     # Widoki dla nauczyciela
     path('', views.lista_quizow, name='lista_quizow'),
+    path('historia/', views.historia_sesji, name='historia_sesji'),  # <-- DODAJ
     path('upload/', views.upload_xml, name='upload_xml'), 
     path('usun/<int:quiz_id>/', views.usun_quiz, name='usun_quiz'),
     path('uruchom/<int:quiz_id>/', views.uruchom_sesje, name='uruchom_sesje'),

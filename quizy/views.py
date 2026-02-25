@@ -106,7 +106,30 @@ def panel_sesji(request, sesja_id):
     return render(request, 'quizy/panel_sesji.html', context)
 
 
-
+@login_required
+def historia_sesji(request):
+    """Lista wszystkich sesji nauczyciela"""
+    # Pobierz sesje quizów należących do nauczyciela
+    sesje = SesjaQuizu.objects.filter(
+        quiz__utworzony_przez=request.user
+    ).select_related('quiz').order_by('-data_rozpoczecia')
+    
+    # Oblicz statystyki dla każdej sesji
+    sesje_ze_statystykami = []
+    for sesja in sesje:
+        odpowiedzi = sesja.odpowiedzi.all()
+        liczba_odpowiedzi = odpowiedzi.count()
+        liczba_poprawnych = sum(1 for odp in odpowiedzi if odp.czy_poprawna()) if liczba_odpowiedzi > 0 else 0
+        
+        sesje_ze_statystykami.append({
+            'sesja': sesja,
+            'liczba_odpowiedzi': liczba_odpowiedzi,
+            'liczba_poprawnych': liczba_poprawnych,
+        })
+    
+    return render(request, 'quizy/historia_sesji.html', {
+        'sesje_ze_statystykami': sesje_ze_statystykami
+    })
 
 
 # ===== WIDOKI DLA STUDENTA =====

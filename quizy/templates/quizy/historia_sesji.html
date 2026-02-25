@@ -1,0 +1,59 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Historia sesji{% endblock %}
+
+{% block content %}
+<h1>Historia sesji</h1>
+
+<p style="margin: 20px 0;">
+    <a href="{% url 'lista_quizow' %}" class="btn" style="background: #6c757d;">← Powrót do quizów</a>
+</p>
+
+{% if sesje_ze_statystykami %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr style="background: #f8f9fa; border-bottom: 2px solid #ddd;">
+                <th style="padding: 12px; text-align: left;">Data i godzina</th>
+                <th style="padding: 12px; text-align: left;">Pytanie (tytuł quizu)</th>
+                <th style="padding: 12px; text-align: center;">Odpowiedzi</th>
+                <th style="padding: 12px; text-align: center;">Poprawne</th>
+                <th style="padding: 12px; text-align: center;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in sesje_ze_statystykami %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 12px;">
+                    {{ item.sesja.data_rozpoczecia|date:"d.m.Y H:i" }}
+                </td>
+                <td style="padding: 12px;">
+                    <strong>{{ item.sesja.quiz.tytul|default:item.sesja.quiz.nazwa }}</strong>
+                </td>
+                <td style="padding: 12px; text-align: center;">
+                    {{ item.liczba_odpowiedzi }}
+                </td>
+                <td style="padding: 12px; text-align: center;">
+                    {% if item.liczba_odpowiedzi > 0 %}
+                        <span style="color: #28a745; font-weight: bold;">{{ item.liczba_poprawnych }}</span>
+                        <span style="font-size: 12px; color: #6c757d;">
+                            ({{ item.liczba_poprawnych|floatformat:0 }}/{{ item.liczba_odpowiedzi }})
+                        </span>
+                    {% else %}
+                        <span style="color: #999;">-</span>
+                    {% endif %}
+                </td>
+                <td style="padding: 12px; text-align: center;">
+                    {% if item.sesja.zakonczona %}
+                        <span style="color: #28a745; font-size: 20px;">✓</span>
+                    {% else %}
+                        <span style="color: #ffc107; font-size: 20px;">⏳</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p style="color: #999; margin-top: 20px;">Nie przeprowadzono jeszcze żadnych sesji.</p>
+{% endif %}
+{% endblock %}
