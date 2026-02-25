@@ -27,7 +27,7 @@
                     {{ item.sesja.data_rozpoczecia|date:"d.m.Y H:i" }}
                 </td>
                 <td style="padding: 12px;">
-                    <strong>{{ item.sesja.quiz.tytul|default:item.sesja.quiz.nazwa }}</strong>
+                    <strong>{{item.sesja.quiz.nazwa }}</strong>
                 </td>
                 <td style="padding: 12px; text-align: center;">
                     {{ item.liczba_odpowiedzi }}
