@@ -3,10 +3,10 @@
 {% block title %}Moje quizy{% endblock %}
 
 {% block content %}
-<h1>Moje quizy</h1>
+<h1>Szybkie pytania</h1>
 
 <p style="margin: 20px 0;">
-    <a href="{% url 'upload_xml' %}" class="btn">+ Wgraj quiz z XML</a>
+    <a href="{% url 'upload_xml' %}" class="btn">+ Wgraj pytanie z XML</a>
 </p>
 
 {% if quizy %}
@@ -14,17 +14,17 @@
     {% for quiz in quizy %}
         <li class="quiz-item">
             <strong>{{ quiz.nazwa }}</strong><br>
-            <small>Utworzony: {{ quiz.utworzony|date:"d.m.Y H:i" }}</small><br>
+            <small>Utworzone: {{ quiz.utworzony|date:"d.m.Y H:i" }}</small><br>
             <small>Liczba wariantów: {{ quiz.zadania.count }}</small><br>
             <div style="margin-top: 10px;">
-                <a href="{% url 'uruchom_sesje' quiz.id %}" class="btn">Uruchom quiz</a>
+                <a href="{% url 'uruchom_sesje' quiz.id %}" class="btn">Zadaj szybkie pytanie</a>
                 <a href="{% url 'usun_quiz' quiz.id %}" class="btn" style="background: #dc3545; margin-left: 10px;">Usuń</a>
             </div>
         </li>
     {% endfor %}
     </ul>
 {% else %}
-    <p>Nie masz jeszcze żadnych quizów.</p>
-    <p><em>Na razie quizy możesz dodawać przez <a href="/admin/">panel administracyjny</a>.</em></p>
+    <p>Nie masz jeszcze żadnych szybkich pytań.</p>
+    <p><em>Na razie pytania możesz dodawać przez <a href="/admin/">panel administracyjny</a>.</em></p>
 {% endif %}
 {% endblock %}

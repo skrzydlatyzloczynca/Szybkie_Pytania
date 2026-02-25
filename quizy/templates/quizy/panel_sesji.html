@@ -44,7 +44,7 @@
     </form>
     <button onclick="location.reload()" style="background: #28a745;">Odśwież statystyki</button>
 {% else %}
-    <p style="color: green; font-weight: bold;">Quiz został zakończony. Studenci widzą swoje wyniki.</p>
+    <p style="color: green; font-weight: bold;">Sesja została zakończona. Studenci widzą swoje wyniki.</p>
 {% endif %}
 
 
@@ -63,7 +63,7 @@
 </div>
 
 <p style="margin-top: 30px;">
-    <a href="{% url 'lista_quizow' %}">← Powrót do listy quizów</a>
+    <a href="{% url 'lista_quizow' %}">← Powrót do listy szybkich pytań</a>
 </p>
 
 {% endblock %}

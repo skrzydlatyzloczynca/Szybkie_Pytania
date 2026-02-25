@@ -46,7 +46,7 @@
              
             <form method="post" action="{% url 'logout' %}" style="display: inline;">
                 {% csrf_token %}
-                Zalogowany: {{ user.username }} |<button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-decoration: underline; font-size: inherit;">Wyloguj</button>
+                Zalogowany: {{ user.username }} | <button type="submit" style="background: none; border: none; color: inherit; cursor: pointer; padding: 0; text-decoration: underline; font-size: inherit;">Wyloguj</button>
             </form>
         </p>
     {% endif %}

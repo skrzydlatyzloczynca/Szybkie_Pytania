@@ -3,21 +3,21 @@
 {% block title %}Usuń quiz{% endblock %}
 
 {% block content %}
-<h1>Usunąć quiz?</h1>
+<h1>Usunąć to pytanie?</h1>
 
 <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
     <p><strong>Czy na pewno chcesz usunąć quiz:</strong></p>
     <p style="font-size: 18px; margin: 10px 0;">{{ quiz.nazwa }}</p>
     
     <p style="margin-top: 15px; color: #856404;">
-        ⚠️ Uwaga: Zostaną usunięte także wszystkie sesje i odpowiedzi studentów powiązane z tym quizem.
+        ⚠️ Uwaga: Zostaną usunięte także wszystkie sesje i odpowiedzi studentów powiązane z tym pytaniem.
         Ta operacja jest nieodwracalna.
     </p>
 </div>
 
 <form method="post">
     {% csrf_token %}
-    <button type="submit" style="background: #dc3545;">Tak, usuń quiz</button>
+    <button type="submit" style="background: #dc3545;">Tak, usuń pytanie</button>
     <a href="{% url 'lista_quizow' %}" class="btn" style="background: #6c757d; margin-left: 10px;">Anuluj</a>
 </form>
 {% endblock %}
