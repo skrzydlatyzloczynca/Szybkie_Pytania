@@ -40,7 +40,7 @@
 {% if not sesja.zakonczona %}
     <form method="post" style="margin: 20px 0;">
         {% csrf_token %}
-        <button type="submit" name="zakoncz" style="background: #dc3545;">Zakończ quiz</button>
+        <button type="submit" name="zakoncz" style="background: #dc3545;">Zakończ sesję</button>
     </form>
     <button onclick="location.reload()" style="background: #28a745;">Odśwież statystyki</button>
 {% else %}
