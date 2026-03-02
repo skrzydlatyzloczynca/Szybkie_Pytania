@@ -225,6 +225,17 @@ def oczekiwanie(request, odpowiedz_id):
     }
     return render(request, 'quizy/oczekiwanie.html', context)
 
+@login_required
+def podglad_quizu(request, quiz_id):
+    """Podgląd wszystkich wariantów quizu"""
+    quiz = get_object_or_404(Quiz, id=quiz_id, utworzony_przez=request.user)
+    zadania = quiz.zadania.all().order_by('numer_wariantu')
+    
+    return render(request, 'quizy/podglad_quizu.html', {
+        'quiz': quiz,
+        'zadania': zadania
+    })
+
 
 @login_required
 def upload_xml(request):

@@ -1,0 +1,84 @@
+{% extends 'quizy/base.html' %}
+
+{% block title %}Podgląd: {{ quiz.nazwa }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<h1>Podgląd quizu</h1>
+<h2>{{ quiz.nazwa }}</h2>
+
+<p style="margin: 20px 0;">
+    <a href="{% url 'lista_quizow' %}" class="btn" style="background: #6c757d;">← Powrót do listy</a>
+    <a href="{% url 'uruchom_sesje' quiz.id %}" class="btn" style="background: #28a745; margin-left: 10px;">▶ Uruchom quiz</a>
+</p>
+
+<div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
+    <strong>ℹ️ Uwaga:</strong> Poniżej widzisz wszystkie warianty pytań tak, jak zobaczą je studenci (z renderowanymi wzorami LaTeX).
+    Studenci otrzymają losowo jeden z tych wariantów.
+</div>
+
+{% for zadanie in zadania %}
+<div style="background: white; border: 2px solid #ddd; border-radius: 8px; padding: 25px; margin: 30px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="background: #007bff; color: white; padding: 10px; margin: -25px -25px 20px -25px; border-radius: 6px 6px 0 0;">
+        <h3 style="margin: 0;">Wariant {{ zadanie.numer_wariantu }}</h3>
+    </div>
+    
+    <div style="background: #f8f9fa; padding: 20px; border-left: 4px solid #007bff; margin-bottom: 20px; font-size: 18px;">
+        {{ zadanie.tresc_latex|safe }}
+    </div>
+    
+    <div style="margin-left: 20px;">
+        <div style="padding: 12px; margin: 8px 0; background: #f8f9fa; border-radius: 4px;">
+            <strong style="{% if zadanie.poprawna == 'A' %}color: #28a745;{% endif %}">A:</strong> 
+            {{ zadanie.odpowiedz_a|safe }}
+            {% if zadanie.poprawna == 'A' %}
+                <span style="color: #28a745; margin-left: 10px;">✓ Poprawna</span>
+            {% endif %}
+        </div>
+        
+        <div style="padding: 12px; margin: 8px 0; background: #f8f9fa; border-radius: 4px;">
+            <strong style="{% if zadanie.poprawna == 'B' %}color: #28a745;{% endif %}">B:</strong> 
+            {{ zadanie.odpowiedz_b|safe }}
+            {% if zadanie.poprawna == 'B' %}
+                <span style="color: #28a745; margin-left: 10px;">✓ Poprawna</span>
+            {% endif %}
+        </div>
+        
+        <div style="padding: 12px; margin: 8px 0; background: #f8f9fa; border-radius: 4px;">
+            <strong style="{% if zadanie.poprawna == 'C' %}color: #28a745;{% endif %}">C:</strong> 
+            {{ zadanie.odpowiedz_c|safe }}
+            {% if zadanie.poprawna == 'C' %}
+                <span style="color: #28a745; margin-left: 10px;">✓ Poprawna</span>
+            {% endif %}
+        </div>
+        
+        <div style="padding: 12px; margin: 8px 0; background: #f8f9fa; border-radius: 4px;">
+            <strong style="{% if zadanie.poprawna == 'D' %}color: #28a745;{% endif %}">D:</strong> 
+            {{ zadanie.odpowiedz_d|safe }}
+            {% if zadanie.poprawna == 'D' %}
+                <span style="color: #28a745; margin-left: 10px;">✓ Poprawna</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });
+    });
+</script>
+
+<p style="margin-top: 40px;">
+    <a href="{% url 'lista_quizow' %}" class="btn" style="background: #6c757d;">← Powrót do listy</a>
+</p>
+{% endblock %}

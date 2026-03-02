@@ -21,6 +21,7 @@
             <small>Utworzone: {{ quiz.utworzony|date:"d.m.Y H:i" }}</small><br>
             <small>Liczba wariantów: {{ quiz.zadania.count }}</small><br>
             <div style="margin-top: 10px;">
+                <a href="{% url 'podglad_quizu' quiz.id %}" class="btn" style="background: #17a2b8;">👁️ Podgląd</a>
                 <a href="{% url 'uruchom_sesje' quiz.id %}" class="btn">Zadaj szybkie pytanie</a>
                 <a href="{% url 'usun_quiz' quiz.id %}" class="btn" style="background: #dc3545; margin-left: 10px;">Usuń</a>
             </div>
