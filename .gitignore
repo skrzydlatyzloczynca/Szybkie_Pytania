@@ -1,8 +1,42 @@
-*.pyc
+# Pliki skompilowane / cache Pythona
 __pycache__/
+*.py[cod]
+*.pyo
+
+# Django
 db.sqlite3
-.env
-venv/
+db.sqlite3-journal
 staticfiles/
 media/
+
+# Środowisko i sekrety
+.env
+venv/
+.venv/
+env/
+ENV/
+
+# Logi
 *.log
+
+# Edytory / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Zrzuty ekranu, notatki i pliki pomocnicze - nie są częścią aplikacji
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.zip
+*.xml
+uzytkownicy.txt
+notatki*.txt
